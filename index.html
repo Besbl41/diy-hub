@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DIY HUB">
+<meta name="theme-color" content="#f5f5f7">
+<title>DIY HUB</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#86868b;--line:#e5e5ea;--blue:#007aff;--green:#34c759;--orange:#ff9500;--shadow:0 4px 18px rgba(0,0,0,.045)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:980px;margin:0 auto;padding:18px 16px 100px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 20px}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.7px}
+.brand span{color:var(--blue)}
+.topright{font-size:12px;color:var(--muted);text-align:right}
+.hero{background:linear-gradient(135deg,#fff,#f0f3f8);border:1px solid #fff;border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.greeting{font-size:14px;color:var(--muted);margin-bottom:3px}
+.clock{font-size:48px;line-height:1.1;font-weight:600;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.date{font-size:14px;color:var(--muted);margin-top:5px}
+.statusrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{background:#f1f1f4;border-radius:20px;padding:7px 11px;font-size:12px;color:#555}
+.pill b{color:var(--green);font-weight:600}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid rgba(0,0,0,.035);border-radius:19px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.cardtitle{font-weight:650;font-size:15px;margin:0 0 5px}
+.carddesc{font-size:12px;color:var(--muted);margin:0 0 14px}
+.tileicon{width:36px;height:36px;border-radius:11px;background:#eef5ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.tileicon.green{background:#eaf8ee;color:#28a745}.tileicon.orange{background:#fff3e5;color:#e58a00}.tileicon.purple{background:#f2edff;color:#7856c9}
+.action{display:inline-block;text-decoration:none;color:var(--blue);font-size:13px;font-weight:600;padding:8px 11px;background:#eef5ff;border-radius:10px;border:0}
+.action.secondary{color:#555;background:#f2f2f5}
+.linklist{display:flex;flex-direction:column;gap:8px}
+.linkrow{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text);font-size:14px;background:#fff}
+.linkrow small{color:var(--muted);font-size:11px}
+.rowleft{display:flex;align-items:center;gap:9px;min-width:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.panel{display:none}.panel.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);border-top:1px solid rgba(0,0,0,.08);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
+.navinner{display:flex;width:100%;max-width:700px;justify-content:space-around}
+.nav button{border:0;background:transparent;color:#8e8e93;font-size:10px;min-width:54px;padding:4px 2px}
+.nav button .ico{display:block;font-size:20px;margin-bottom:2px}
+.nav button.active{color:var(--blue)}
+.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--text);outline:none;margin:5px 0 10px}
+textarea.field{min-height:110px;resize:vertical}
+label{font-size:12px;color:var(--muted);display:block}
+.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:11px 14px;font-weight:600;font-size:13px}
+.btn.gray{background:#f0f0f3;color:#333}
+.btn.red{background:#fff0f0;color:#d33}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.task:last-child{border-bottom:0}
+.task input{width:18px;height:18px}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.notehint{font-size:12px;color:var(--muted);margin-top:8px}
+.stat{font-size:25px;font-weight:650;letter-spacing:-.8px}
+.empty{font-size:13px;color:var(--muted);padding:10px 0}
+.footer{text-align:center;color:#aaa;font-size:11px;margin:28px 0 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding-top:26px}.hero{padding:28px}.clock{font-size:58px}}
+@media(max-width:360px){.clock{font-size:42px}.app{padding-left:12px;padding-right:12px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">DIY <span>HUB</span></div>
+    <div class="topright" id="todaySmall">ЛИЧНЫЙ КОМАНДНЫЙ ЦЕНТР<br>iPad Air</div>
+  </header>
+
+  <main>
+    <section id="home" class="panel active">
+      <div class="hero">
+        <div class="greeting" id="greeting">Добро пожаловать</div>
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date">Загрузка даты…</div>
+        <div class="statusrow">
+          <div class="pill">Wi-Fi: <b>подключение проверяется iPad</b></div>
+          <div class="pill">Панель: <b>готова</b></div>
+        </div>
+      </div>
+      <div class="sectionhead"><h2>Быстрый доступ</h2><span class="sub">Твои устройства</span></div>
+      <div class="grid">
+        <div class="card">
+          <div class="tileicon green">⌂</div><div class="cardtitle">Умный дом</div>
+          <p class="carddesc">Home Assistant, устройства и сценарии</p>
+          <a class="action" id="homeQuick" href="#" target="_blank">Открыть дом ↗</a>
+        </div>
+        <div class="card">
+          <div class="tileicon">▣</div><div class="cardtitle">Компьютер</div>
+          <p class="carddesc">Мониторинг и удалённый доступ</p>
+          <a class="action" id="pcQuick" href="#" target="_blank">Открыть ПК ↗</a>
+        </div>
+        <div class="card">
+          <div class="tileicon orange">✓</div><div class="cardtitle">Мои задачи</div>
+          <p class="carddesc" id="taskSummary">Список дел на сегодня</p>
+          <button class="action secondary" onclick="showPanel('tasks')">К задачам →</button>
+        </div>
+        <div class="card">
+          <div class="tileicon purple">✎</div><div class="cardtitle">Заметки</div>
+          <p class="carddesc">Идеи, инструкции и быстрые записи</p>
+          <button class="action secondary" onclick="showPanel('notes')">Открыть заметки →</button>
+        </div>
+        <div class="card">
+          <div class="tileicon orange">⌁</div><div class="cardtitle">Инструменты</div>
+          <p class="carddesc">Полезные веб-сервисы и калькуляторы</p>
+          <button class="action secondary" onclick="showPanel('tools')">Открыть →</button>
+        </div>
+        <div class="card">
+          <div class="tileicon">⚙</div><div class="cardtitle">Настройки</div>
+          <p class="carddesc">Ссылки, резервная копия, данные</p>
+          <button class="action secondary" onclick="showPanel('settings')">Настроить →</button>
+        </div>
+      </div>
+      <div class="sectionhead"><h2>Избранные ссылки</h2><span class="sub">Настраиваются в разделе «Дом»</span></div>
+      <div class="card linklist" id="favoriteList"></div>
+    </section>
+
+    <section id="homePanel" class="panel">
+      <div class="sectionhead"><h2>Дом</h2><span class="sub">Управление пространством</span></div>
+      <div class="card">
+        <div class="tileicon green">⌂</div><div class="cardtitle">Центр умного дома</div>
+        <p class="carddesc">Укажи адрес панели Home Assistant или другого домашнего сервиса в настройках.</p>
+        <a class="action" id="homeOpen" href="#" target="_blank">Открыть Home Assistant ↗</a>
+      </div>
+      <div class="sectionhead"><h2>Камеры и сервисы</h2></div>
+      <div class="card linklist" id="homeLinks"></div>
+      <p class="notehint">Совет: для локальных адресов используй адрес устройства в домашней Wi-Fi сети. Некоторые сервисы требуют HTTPS или собственное приложение.</p>
+    </section>
+
+    <section id="pc" class="panel">
+      <div class="sectionhead"><h2>Компьютер</h2><span class="sub">Домашний ПК</span></div>
+      <div class="grid">
+        <div class="card"><div class="tileicon">▣</div><div class="cardtitle">Мониторинг</div><p class="carddesc">Температуры, загрузка CPU/GPU и память — если настроен совместимый сервер мониторинга.</p><a class="action" id="pcMonitor" href="#" target="_blank">Открыть мониторинг ↗</a></div>
+        <div class="card"><div class="tileicon purple">⌘</div><div class="cardtitle">Удалённый доступ</div><p class="carddesc">Переход к настроенному удалённому рабочему столу.</p><a class="action" id="pcRemote" href="#" target="_blank">Подключиться ↗</a></div>
+      </div>
+      <div class="sectionhead"><h2>Памятка по подключению</h2></div>
+      <div class="card">
+        <p class="carddesc">1. Подключи ПК и iPad к одной Wi-Fi сети.<br>2. На ПК установи выбранный инструмент мониторинга или удалённого доступа.<br>3. Проверь доступ с другого устройства в браузере.<br>4. Внеси готовый адрес в настройки DIY HUB.</p>
+        <p class="notehint">Не открывай удалённый доступ в интернет без пароля, HTTPS и понимания сетевой безопасности.</p>
+      </div>
+    </section>
+
+    <section id="tasks" class="panel">
+      <div class="sectionhead"><h2>Задачи</h2><span class="sub">Сохраняются на этом iPad</span></div>
+      <div class="card">
+        <label for="taskInput">Новая задача</label>
+        <input class="field" id="taskInput" placeholder="Например: проверить резервную копию">
+        <button class="btn" onclick="addTask()">Добавить задачу</button>
+        <div id="taskList" style="margin-top:14px"></div>
+        <div class="btnrow"><button class="btn gray" onclick="clearDone()">Удалить выполненные</button></div>
+      </div>
+    </section>
+
+    <section id="notes" class="panel">
+      <div class="sectionhead"><h2>Заметки</h2><span class="sub">Автосохранение</span></div>
+      <div class="card">
+        <label for="notesText">Личные заметки</label>
+        <textarea class="field" id="notesText" placeholder="Записывай идеи, адреса локальных устройств, инструкции…"></textarea>
+        <div class="notehint" id="notesStatus">Сохраняется автоматически на устройстве.</div>
+      </div>
+    </section>
+
+    <section id="tools" class="panel">
+      <div class="sectionhead"><h2>Инструменты</h2><span class="sub">Быстрые сервисы</span></div>
+      <div class="card linklist">
+        <a class="linkrow" href="https://www.google.com" target="_blank"><span class="rowleft"><span class="dot"></span>Поиск Google</span><small>↗</small></a>
+        <a class="linkrow" href="https://www.speedtest.net" target="_blank"><span class="rowleft"><span class="dot"></span>Проверка скорости Wi-Fi</span><small>↗</small></a>
+        <a class="linkrow" href="https://github.com" target="_blank"><span class="rowleft"><span class="dot"></span>GitHub</span><small>↗</small></a>
+        <a class="linkrow" href="https://www.timeanddate.com" target="_blank"><span class="rowleft"><span class="dot"></span>Время и календарь</span><small>↗</small></a>
+      </div>
+      <div class="sectionhead"><h2>Калькулятор</h2></div>
+      <div class="card">
+        <label for="calcA">Первое число</label><input class="field" id="calcA" type="number" placeholder="0">
+        <label for="calcB">Второе число</label><input class="field" id="calcB" type="number" placeholder="0">
+        <div class="btnrow">
+          <button class="btn" onclick="calculate('+')">Сложить</button>
+          <button class="btn gray" onclick="calculate('-')">Вычесть</button>
+          <button class="btn gray" onclick="calculate('*')">Умножить</button>
+          <button class="btn gray" onclick="calculate('/')">Разделить</button>
+        </div>
+        <div class="stat" id="calcResult" style="margin-top:15px">Результат: —</div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel">
+      <div class="sectionhead"><h2>Настройки</h2><span class="sub">Персонализация</span></div>
+      <div class="card">
+        <div class="cardtitle">Подключения</div>
+        <label for="homeUrl">Home Assistant / умный дом URL</label><input class="field" id="homeUrl" placeholder="http://192.168.1.10:8123">
+        <label for="pcUrl">Мониторинг ПК URL</label><input class="field" id="pcUrl" placeholder="http://192.168.1.20:3000">
+        <label for="remoteUrl">Удалённый доступ URL</label><input class="field" id="remoteUrl" placeholder="https://...">
+        <label for="cameraUrl">Камеры / видеонаблюдение URL</label><input class="field" id="cameraUrl" placeholder="http://192.168.1.30">
+        <button class="btn" onclick="saveSettings()">Сохранить настройки</button>
+      </div>
+      <div class="sectionhead"><h2>Резервная копия</h2></div>
+      <div class="card">
+        <p class="carddesc">Экспортируй задачи, заметки и настройки в JSON-файл. Храни копию отдельно от iPad.</p>
+        <div class="btnrow">
+          <button class="btn" onclick="exportData()">Экспортировать JSON</button>
+          <label class="btn gray" style="display:inline-block">Импортировать JSON<input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></label>
+        </div>
+        <p class="notehint" id="backupStatus">Резервная копия не создавалась в этой сессии.</p>
+      </div>
+      <div class="sectionhead"><h2>Данные</h2></div>
+      <div class="card">
+        <p class="carddesc">Сброс удалит локальные задачи, заметки и настройки с этого браузера.</p>
+        <button class="btn red" onclick="resetData()">Сбросить все данные</button>
+      </div>
+      <p class="notehint">DIY HUB не отправляет содержимое заметок и задач на сервер. Не вводи пароли и секретные токены в поля ссылок.</p>
+    </section>
+  </main>
+  <div class="footer">DIY HUB 1.0 · Локальная панель управления</div>
+</div>
+
+<nav class="nav"><div class="navinner">
+  <button class="active" data-panel="home" onclick="showPanel('home')"><span class="ico">⌂</span>Главная</button>
+  <button data-panel="homePanel" onclick="showPanel('homePanel')"><span class="ico">⌂</span>Дом</button>
+  <button data-panel="pc" onclick="showPanel('pc')"><span class="ico">▣</span>ПК</button>
+  <button data-panel="tasks" onclick="showPanel('tasks')"><span class="ico">✓</span>Задачи</button>
+  <button data-panel="settings" onclick="showPanel('settings')"><span class="ico">⚙</span>Ещё</button>
+</div></nav>
+
+<script>
+(function(){
+"use strict";
+var KEY="diyhub_data_v1";
+var data={tasks:[],notes:"",settings:{homeUrl:"",pcUrl:"",remoteUrl:"",cameraUrl:""}};
+function load(){
+ try{var raw=localStorage.getItem(KEY);if(raw){var parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"){data.tasks=parsed.tasks||[];data.notes=parsed.notes||"";data.settings=parsed.settings||data.settings;}}}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert("Не удалось сохранить данные. Проверь свободное место и настройки Safari.");}}
+function byId(id){return document.getElementById(id);}
+window.showPanel=function(id){
+ var panels=document.querySelectorAll(".panel");for(var i=0;i<panels.length;i++){panels[i].className="panel"+(panels[i].id===id?" active":"");}
+ var buttons=document.querySelectorAll(".nav button");for(var j=0;j<buttons.length;j++){buttons[j].className=buttons[j].getAttribute("data-panel")===id?"active":"";}
+ window.scrollTo(0,0);
+};
+function tick(){
+ var d=new Date(),h=("0"+d.getHours()).slice(-2),m=("0"+d.getMinutes()).slice(-2);
+ byId("clock").textContent=h+":"+m;
+ var days=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+ var months=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+ byId("date").textContent=days[d.getDay()]+", "+d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+ byId("greeting").textContent=d.getHours()<12?"Доброе утро":(d.getHours()<18?"Добрый день":"Добрый вечер");
+}
+function safeUrl(s){if(!s)return "#";s=s.replace(/^\s+|\s+$/g,"");if(!/^https?:\/\//i.test(s))return "#";return s;}
+function setLink(id,url){var el=byId(id);el.href=safeUrl(url);el.style.opacity=url?1:.45;}
+function renderSettings(){
+ byId("homeUrl").value=data.settings.homeUrl||"";byId("pcUrl").value=data.settings.pcUrl||"";
+ byId("remoteUrl").value=data.settings.remoteUrl||"";byId("cameraUrl").value=data.settings.cameraUrl||"";
+ setLink("homeQuick",data.settings.homeUrl);setLink("homeOpen",data.settings.homeUrl);
+ setLink("pcQuick",data.settings.pcUrl);setLink("pcMonitor",data.settings.pcUrl);setLink("pcRemote",data.settings.remoteUrl);
+ var links=[];
+ if(data.settings.cameraUrl)links.push(["Камеры",data.settings.cameraUrl]);
+ if(data.settings.homeUrl)links.push(["Панель умного дома",data.settings.homeUrl]);
+ if(data.settings.pcUrl)links.push(["Мониторинг компьютера",data.settings.pcUrl]);
+ renderLinkList("homeLinks",links);renderLinkList("favoriteList",links);
+}
+function renderLinkList(id,items){
+ var el=byId(id);el.innerHTML="";
+ if(!items.length){el.innerHTML='<div class="empty">Пока нет ссылок. Добавь адреса в настройках.</div>';return;}
+ for(var i=0;i<items.length;i++){
+  var a=document.createElement("a");a.className="linkrow";a.href=safeUrl(items[i][1]);a.target="_blank";
+  var left=document.createElement("span");left.className="rowleft";var dot=document.createElement("span");dot.className="dot";
+  var title=document.createElement("span");title.textContent=items[i][0];left.appendChild(dot);left.appendChild(title);
+  var small=document.createElement("small");small.textContent="↗";a.appendChild(left);a.appendChild(small);el.appendChild(a);
+ }
+}
+window.saveSettings=function(){
+ data.settings={homeUrl:byId("homeUrl").value,pcUrl:byId("pcUrl").value,remoteUrl:byId("remoteUrl").value,cameraUrl:byId("cameraUrl").value};
+ save();renderSettings();alert("Настройки сохранены.");
+};
+window.addTask=function(){
+ var v=byId("taskInput").value.replace(/^\s+|\s+$/g,"");if(!v)return;
+ data.tasks.push({text:v,done:false,id:String(new Date().getTime())});byId("taskInput").value="";save();renderTasks();
+};
+window.toggleTask=function(id){
+ for(var i=0;i<data.tasks.length;i++){if(data.tasks[i].id===id){data.tasks[i].done=!data.tasks[i].done;break;}}
+ save();renderTasks();
+};
+window.deleteTask=function(id){data.tasks=data.tasks.filter(function(t){return t.id!==id;});save();renderTasks();};
+window.clearDone=function(){data.tasks=data.tasks.filter(function(t){return !t.done;});save();renderTasks();};
+function renderTasks(){
+ var el=byId("taskList");el.innerHTML="";
+ if(!data.tasks.length){el.innerHTML='<div class="empty">Пока нет задач. Добавь первую выше.</div>';}
+ for(var i=0;i<data.tasks.length;i++){
+  var t=data.tasks[i],row=document.createElement("div");row.className="task"+(t.done?" done":"");
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.onclick=(function(id){return function(){toggleTask(id);};})(t.id);
+  var span=document.createElement("span");span.textContent=t.text;span.style.flex="1";
+  var del=document.createElement("button");del.className="btn red";del.textContent="×";del.style.padding="5px 10px";del.onclick=(function(id){return function(){deleteTask(id);};})(t.id);
+  row.appendChild(cb);row.appendChild(span);row.appendChild(del);el.appendChild(row);
+ }
+ var remaining=data.tasks.filter(function(t){return !t.done;}).length;
+ byId("taskSummary").textContent=remaining?remaining+" невыполненных задач":"Нет активных задач";
+}
+window.calculate=function(op){
+ var a=parseFloat(byId("calcA").value),b=parseFloat(byId("calcB").value),r;
+ if(isNaN(a)||isNaN(b)){byId("calcResult").textContent="Введите оба числа";return;}
+ if(op==="+")r=a+b;else if(op==="-")r=a-b;else if(op==="*")r=a*b;else r=b===0?"На ноль делить нельзя":a/b;
+ byId("calcResult").textContent="Результат: "+r;
+};
+byId("notesText").addEventListener("input",function(){data.notes=this.value;save();byId("notesStatus").textContent="Сохранено локально.";});
+window.exportData=function(){
+ var payload={app:"DIY HUB",version:1,exportedAt:new Date().toISOString(),data:data};
+ var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="diy-hub-backup.json";document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url);},1000);byId("backupStatus").textContent="Файл резервной копии подготовлен. Сохрани его в Файлы или отправь себе.";
+};
+window.importData=function(event){
+ var file=event.target.files&&event.target.files[0];if(!file)return;
+ var reader=new FileReader();reader.onload=function(){
+  try{var obj=JSON.parse(reader.result);var incoming=obj.data||obj;
+   if(!incoming||!incoming.settings||!incoming.tasks)throw new Error("bad");
+   if(!confirm("Импорт заменит текущие задачи, заметки и настройки. Продолжить?"))return;
+   data=incoming;save();init();alert("Резервная копия восстановлена.");
+  }catch(e){alert("Не удалось прочитать файл. Выбери резервную копию DIY HUB в формате JSON.");}
+ };reader.readAsText(file);event.target.value="";
+};
+window.resetData=function(){if(confirm("Точно удалить все задачи, заметки и настройки? Сначала сделай резервную копию.")){localStorage.removeItem(KEY);data={tasks:[],notes:"",settings:{homeUrl:"",pcUrl:"",remoteUrl:"",cameraUrl:""}};init();}};
+function init(){
+ byId("notesText").value=data.notes||"";renderTasks();renderSettings();tick();
+}
+load();init();setInterval(tick,15000);
+})();
+</script>
+</body>
+</html>
